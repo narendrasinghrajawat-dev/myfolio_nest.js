@@ -42,7 +42,18 @@ export class AppConfigService {
 
   get corsOrigins(): string[] {
     const origins = this.env['CORS_ORIGINS'];
-    return origins ? origins.split(',') : ['http://localhost:3000'];
+    if (origins) {
+      return origins.split(',');
+    }
+    // Allow common development ports for Flutter web, mobile emulators, and localhost
+    return [
+      'http://localhost:3000',
+      'http://localhost:8080',
+      'http://localhost:3001',
+      'http://127.0.0.1:3000',
+      'http://127.0.0.1:8080',
+      'http://127.0.0.1:3001',
+    ];
   }
 
   get apiPrefix(): string {
