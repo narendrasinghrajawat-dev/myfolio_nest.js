@@ -29,7 +29,8 @@ async function bootstrap() {
     .setTitle('CodeWithNarendra API')
     .setDescription('Portfolio management API')
     .setVersion('1.0')
-    .addServer('http://localhost:3000/api', 'Development Server')
+    .addServer('http://localhost:3000/api', 'Local Development')
+    .addServer('http://192.168.31.141:3000/api', 'Mobile Device')
     .addTag('auth')
     .addTag('projects')
     .addTag('skills')
@@ -47,8 +48,8 @@ async function bootstrap() {
   await app.listen(port, '0.0.0.0');
   
   console.log(`🚀 Application is running on: http://localhost:${port}${new AppConfigService().apiPrefix}`);
-  console.log(`📱 For mobile devices use: http://<YOUR_IP>:${port}${new AppConfigService().apiPrefix}`);
+  console.log(`📱 For mobile devices use: http://192.168.31.141:${port}${new AppConfigService().apiPrefix}`);
 } 
-
+ 
 bootstrap(); 
        
