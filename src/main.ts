@@ -43,9 +43,11 @@ async function bootstrap() {
   app.setGlobalPrefix(new AppConfigService().apiPrefix);
 
   const port = new AppConfigService().port;
-  await app.listen(port);
+  // Bind to 0.0.0.0 to allow access from other devices on the network
+  await app.listen(port, '0.0.0.0');
   
   console.log(`🚀 Application is running on: http://localhost:${port}${new AppConfigService().apiPrefix}`);
+  console.log(`📱 For mobile devices use: http://<YOUR_IP>:${port}${new AppConfigService().apiPrefix}`);
 } 
 
 bootstrap(); 
