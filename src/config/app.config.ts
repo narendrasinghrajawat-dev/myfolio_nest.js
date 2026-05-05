@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import type { CorsOptions } from '@nestjs/common/interfaces/external/cors-options.interface';
 
 @Injectable()
 export class AppConfigService {
@@ -40,23 +41,36 @@ export class AppConfigService {
     return this.env['JWT_EXPIRATION'] || '7d';
   }
 
-  get corsOrigins(): string[] {
+  get corsOrigin(): CorsOptions['origin'] {
     const origins = this.env['CORS_ORIGINS'];
-    if (origins) {
-      return origins.split(',');
+
+    // In development: allow ALL localhost / 127.0.0.1 origins dynamically
+    // This is required because Flutter web runs on a random Chrome port
+    if (this.isDevelopment) {
+      return (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
+        // Allow requests with no origin (e.g. Postman, mobile apps)
+        if (!origin) return callback(null, true);
+
+        const isLocalhost =
+          origin.startsWith('http://localhost') ||
+          origin.startsWith('http://127.0.0.1') ||
+          origin.startsWith('http://192.168.');
+
+        if (isLocalhost) {
+          callback(null, true);
+        } else {
+          callback(new Error(`CORS: origin '${origin}' not allowed in development`));
+        }
+      };
     }
-    // Allow common development ports for Flutter web, mobile emulators, and localhost
-    return [
-      'http://localhost:3000',
-      'http://localhost:8080',
-      'http://localhost:3001',
-      'http://127.0.0.1:3000',
-      'http://127.0.0.1:8080',
-      'http://127.0.0.1:3001',
-      'http://192.168.31.141:3000',
-      'http://192.168.31.141',
-      'http://192.168.31.141:8080',
-    ];
+
+    // In production: use explicit allowed origins from env
+    if (origins) {
+      return origins.split(',').map((o) => o.trim());
+    }
+
+    // Production fallback — update CORS_ORIGINS in .env.prod
+    return ['https://codewithnarendra.com'];
   }
 
   get apiPrefix(): string {

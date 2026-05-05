@@ -12,8 +12,8 @@ export class User {
   @Prop({ required: true })
   firstName: string;
 
-  @Prop({ required: true })
-  lastName: string;
+  @Prop({ required: false })
+  lastName?: string;
 
   @Prop({ required: false })
   displayName?: string;
@@ -38,7 +38,7 @@ export class User {
 
   @Prop({ default: false })
   isVerified: boolean;
-  
+
   @Prop({ default: true })
   isActive: boolean;
 
