@@ -41,6 +41,8 @@ export class AuthController {
   @Post('login')
   @HttpCode(HttpStatus.OK)
   async login(@Body() loginDto: LoginDto) {
+    console.log('login controller called with data:', loginDto);  
+     
     return this.authService.login(loginDto);
   }
 

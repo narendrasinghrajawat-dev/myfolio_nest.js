@@ -70,10 +70,11 @@ export class AuthService {
 
   async login(loginDto: LoginDto) {
     const user = await this.userModel.findOne({ email: loginDto.email }).select('+password');
+     
     if (!user) {
       throw new UnauthorizedException('Invalid credentials');
     }
-
+ 
     if (!user.isActive) {
       throw new UnauthorizedException('User account is inactive');
     }
