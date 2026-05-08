@@ -11,6 +11,7 @@ import { ProjectModule } from './modules/projects/project.module';
 import { SkillModule } from './modules/skills/skill.module';
 import { EducationModule } from './modules/education/education.module';
 import { AboutModule } from './modules/about/about.module';
+import { ServiceModule } from './modules/services/service.module';
 
 @Module({
   imports: [
@@ -43,6 +44,7 @@ import { AboutModule } from './modules/about/about.module';
     SkillModule,
     EducationModule,
     AboutModule,
+    ServiceModule,
   ],
   controllers: [AppController],
   providers: [AppService, AppConfigService],

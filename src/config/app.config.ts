@@ -38,7 +38,7 @@ export class AppConfigService {
   }
 
   get jwtExpiration(): string {
-    return this.env['JWT_EXPIRATION'] || '7d';
+    return this.env['JWT_EXPIRATION'] || '1d'; // 1 day token validity
   }
 
   get corsOrigin(): CorsOptions['origin'] {

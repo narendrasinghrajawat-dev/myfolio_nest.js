@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 
-@Schema()
+@Schema({ collection: 'abouts', timestamps: true })
 export class About {
   @Prop({ required: true })
   title: string;
@@ -9,7 +9,7 @@ export class About {
   @Prop({ required: true })
   description: string;
 
-  @Prop({ required: false })
+  @Prop({ required: false }) 
   resumeUrl: string;
 
   @Prop({ required: false })
