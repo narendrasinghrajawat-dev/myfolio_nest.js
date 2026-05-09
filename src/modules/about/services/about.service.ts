@@ -20,8 +20,8 @@ export class AboutService {
     return about.save();
   }
 
-  async getAbout(): Promise<AboutDocument | null> {
-    const about = await this.aboutModel.findOne();
+  async getAbout(): Promise<AboutDocument[]> {
+    const about = await this.aboutModel.find();
     return about;
   }
 
@@ -35,15 +35,19 @@ export class AboutService {
     return about;
   }
 
-  async updateAbout(id: string, updateAboutDto: UpdateAboutDto, userId: string): Promise<AboutDocument> {
+  async updateAbout(id: string, updateAboutDto: UpdateAboutDto, userId: string, userRole: number): Promise<AboutDocument> {
     const about = await this.aboutModel.findById(id);
     
     if (!about) {
       throw new NotFoundException('About not found');
     }
 
-    // Check if user is the owner of the about
-    if (about.createdBy.toString() !== userId) {
+    // Check if user is the owner of the about - admin can update any
+    const isAdmin = userRole === 2;
+    const userIdStr = userId.toString();
+    const createdByStr = about.createdBy.toString();
+    
+    if (!isAdmin && createdByStr !== userIdStr) {
       throw new UnauthorizedException('You can only update your own about section');
     }
 
@@ -53,15 +57,19 @@ export class AboutService {
     return about.save();
   }
 
-  async deleteAbout(id: string, userId: string): Promise<void> {
+  async deleteAbout(id: string, userId: string, userRole: number): Promise<void> {
     const about = await this.aboutModel.findById(id);
     
     if (!about) {
       throw new NotFoundException('About not found');
     }
 
-    // Check if user is the owner of the about
-    if (about.createdBy.toString() !== userId) {
+    // Check if user is the owner of the about - admin can delete any
+    const isAdmin = userRole === 2;
+    const userIdStr = userId.toString();
+    const createdByStr = about.createdBy.toString();
+    
+    if (!isAdmin && createdByStr !== userIdStr) {
       throw new UnauthorizedException('You can only delete your own about section');
     }
 

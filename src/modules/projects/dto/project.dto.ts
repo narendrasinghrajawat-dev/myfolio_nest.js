@@ -1,4 +1,4 @@
-import { IsString, IsOptional, IsArray, IsUrl } from 'class-validator';
+import { IsString, IsOptional, IsArray } from 'class-validator';
 
 export class CreateProjectDto {
   @IsString()
@@ -7,19 +7,31 @@ export class CreateProjectDto {
   @IsString()
   description: string;
 
+  @IsString()
+  category: string;
+
   @IsArray()
   @IsString({ each: true })
   technologies: string[];
 
+  @IsOptional()
+  @IsString()
+  imageUrl?: string;
+
+  @IsOptional()
   @IsArray()
   @IsString({ each: true })
-  images: string[];
+  images?: string[];
 
-  @IsUrl()
+  @IsString()
   projectUrl: string;
 
-  @IsUrl()
+  @IsString()
   repositoryUrl: string;
+
+  @IsOptional()
+  @IsString()
+  client?: string;
 
   @IsOptional()
   isFeatured?: boolean;
@@ -38,9 +50,17 @@ export class UpdateProjectDto {
   description?: string;
 
   @IsOptional()
+  @IsString()
+  category?: string;
+
+  @IsOptional()
   @IsArray()
   @IsString({ each: true })
   technologies?: string[];
+
+  @IsOptional()
+  @IsString()
+  imageUrl?: string;
 
   @IsOptional()
   @IsArray()
@@ -48,12 +68,16 @@ export class UpdateProjectDto {
   images?: string[];
 
   @IsOptional()
-  @IsUrl()
+  @IsString()
   projectUrl?: string;
 
   @IsOptional()
-  @IsUrl()
+  @IsString()
   repositoryUrl?: string;
+
+  @IsOptional()
+  @IsString()
+  client?: string;
 
   @IsOptional()
   isFeatured?: boolean;

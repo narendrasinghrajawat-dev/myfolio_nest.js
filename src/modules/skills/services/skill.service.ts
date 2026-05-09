@@ -37,15 +37,19 @@ export class SkillService {
     return skill;
   }
 
-  async updateSkill(id: string, updateSkillDto: UpdateSkillDto, userId: string): Promise<SkillDocument> {
+  async updateSkill(id: string, updateSkillDto: UpdateSkillDto, userId: string, userRole: number): Promise<SkillDocument> {
     const skill = await this.skillModel.findById(id);
     
     if (!skill) {
       throw new NotFoundException('Skill not found');
     }
 
-    // Check if user is the owner of the skill
-    if (skill.createdBy.toString() !== userId) {
+    // Check if user is the owner of the skill - admin can update any
+    const isAdmin = userRole === 2;
+    const userIdStr = userId.toString();
+    const createdByStr = skill.createdBy.toString();
+    
+    if (!isAdmin && createdByStr !== userIdStr) {
       throw new UnauthorizedException('You can only update your own skills');
     }
 
@@ -55,15 +59,19 @@ export class SkillService {
     return skill.save();
   }
 
-  async deleteSkill(id: string, userId: string): Promise<void> {
+  async deleteSkill(id: string, userId: string, userRole: number): Promise<void> {
     const skill = await this.skillModel.findById(id);
     
     if (!skill) {
       throw new NotFoundException('Skill not found');
     }
 
-    // Check if user is the owner of the skill
-    if (skill.createdBy.toString() !== userId) {
+    // Check if user is the owner of the skill - admin can delete any
+    const isAdmin = userRole === 2;
+    const userIdStr = userId.toString();
+    const createdByStr = skill.createdBy.toString();
+    
+    if (!isAdmin && createdByStr !== userIdStr) {
       throw new UnauthorizedException('You can only delete your own skills');
     }
 

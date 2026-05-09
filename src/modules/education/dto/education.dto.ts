@@ -1,4 +1,4 @@
-import { IsString, IsOptional, IsDateString } from 'class-validator';
+import { IsString, IsOptional } from 'class-validator';
 
 export class CreateEducationDto {
   @IsString()
@@ -10,11 +10,11 @@ export class CreateEducationDto {
   @IsString()
   field: string;
 
-  @IsDateString()
+  @IsString()
   startDate: string;
 
   @IsOptional()
-  @IsDateString()
+  @IsString()
   endDate?: string;
 
   @IsOptional()
@@ -36,11 +36,11 @@ export class UpdateEducationDto {
   field?: string;
 
   @IsOptional()
-  @IsDateString()
+  @IsString()
   startDate?: string;
 
   @IsOptional()
-  @IsDateString()
+  @IsString()
   endDate?: string;
 
   @IsOptional()

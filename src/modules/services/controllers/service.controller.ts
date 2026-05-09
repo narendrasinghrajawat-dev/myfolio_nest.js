@@ -92,8 +92,9 @@ export class ServiceController {
     @Param('id') id: string,
     @Body() updateServiceDto: UpdateServiceDto,
     @User('id') userId: string,
+    @User('role') userRole: number,
   ) {
-    const service = await this.serviceService.updateService(id, updateServiceDto, userId);
+    const service = await this.serviceService.updateService(id, updateServiceDto, userId, userRole);
     
     return {
       success: true,
@@ -108,8 +109,8 @@ export class ServiceController {
   @ApiResponse({ status: 200, description: 'Service deleted successfully' })
   @ApiResponse({ status: 404, description: 'Service not found' })
   @ApiResponse({ status: 403, description: 'Forbidden - not the owner' })
-  async deleteService(@Param('id') id: string, @User('id') userId: string) {
-    await this.serviceService.deleteService(id, userId);
+  async deleteService(@Param('id') id: string, @User('id') userId: string, @User('role') userRole: number) {
+    await this.serviceService.deleteService(id, userId, userRole);
     
     return {
       success: true,

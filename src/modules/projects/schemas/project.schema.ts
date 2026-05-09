@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 
-@Schema()
+@Schema({ collection: 'projects' })
 export class Project {
   @Prop({ required: true })
   title: string;
@@ -9,10 +9,16 @@ export class Project {
   @Prop({ required: true })
   description: string;
 
+  @Prop({ required: true })
+  category: string;
+
   @Prop({ type: [String], required: true })
   technologies: string[];
 
-  @Prop({ type: [String], required: true })
+  @Prop({ required: false })
+  imageUrl: string;
+
+  @Prop({ type: [String], required: false, default: [] })
   images: string[];
 
   @Prop({ required: true })
@@ -20,6 +26,9 @@ export class Project {
 
   @Prop({ required: true })
   repositoryUrl: string;
+
+  @Prop({ required: false })
+  client: string;
 
   @Prop({ required: false })
   isFeatured: boolean;

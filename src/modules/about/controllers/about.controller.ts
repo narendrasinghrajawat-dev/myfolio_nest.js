@@ -78,8 +78,9 @@ export class AboutController {
     @Param('id') id: string,
     @Body() updateAboutDto: UpdateAboutDto,
     @User('id') userId: string,
+    @User('role') userRole: number,
   ) {
-    const about = await this.aboutService.updateAbout(id, updateAboutDto, userId);
+    const about = await this.aboutService.updateAbout(id, updateAboutDto, userId, userRole);
     
     return {
       success: true,
@@ -94,8 +95,8 @@ export class AboutController {
   @ApiResponse({ status: 200, description: 'About section deleted successfully' })
   @ApiResponse({ status: 404, description: 'About section not found' })
   @ApiResponse({ status: 403, description: 'Forbidden - not the owner' })
-  async deleteAbout(@Param('id') id: string, @User('id') userId: string) {
-    await this.aboutService.deleteAbout(id, userId);
+  async deleteAbout(@Param('id') id: string, @User('id') userId: string, @User('role') userRole: number) {
+    await this.aboutService.deleteAbout(id, userId, userRole);
     
     return {
       success: true,

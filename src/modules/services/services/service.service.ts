@@ -38,6 +38,7 @@ export class ServiceService {
     id: string,
     updateServiceDto: UpdateServiceDto,
     userId: string,
+    userRole: number,
   ): Promise<Service> {
     const service = await this.serviceModel.findById(id).exec();
     if (!service) {
@@ -45,7 +46,11 @@ export class ServiceService {
     }
 
     // Only admin or creator can update
-    if (service.createdBy !== userId) {
+    const isAdmin = userRole === 2;
+    const userIdStr = userId.toString();
+    const createdByStr = service.createdBy?.toString() ?? '';
+    
+    if (!isAdmin && createdByStr !== userIdStr) {
       throw new ForbiddenException('You are not authorized to update this service');
     }
 
@@ -60,14 +65,18 @@ export class ServiceService {
     return updatedService;
   }
 
-  async deleteService(id: string, userId: string): Promise<void> {
+  async deleteService(id: string, userId: string, userRole: number): Promise<void> {
     const service = await this.serviceModel.findById(id).exec();
     if (!service) {
       throw new NotFoundException('Service not found');
     }
 
     // Only admin or creator can delete
-    if (service.createdBy !== userId) {
+    const isAdmin = userRole === 2;
+    const userIdStr = userId.toString();
+    const createdByStr = service.createdBy?.toString() ?? '';
+    
+    if (!isAdmin && createdByStr !== userIdStr) {
       throw new ForbiddenException('You are not authorized to delete this service');
     }
 

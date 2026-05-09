@@ -49,15 +49,19 @@ export class ProjectService {
     return project;
   }
 
-  async updateProject(id: string, updateProjectDto: UpdateProjectDto, userId: string): Promise<ProjectDocument> {
+  async updateProject(id: string, updateProjectDto: UpdateProjectDto, userId: string, userRole: number): Promise<ProjectDocument> {
     const project = await this.projectModel.findById(id);
     
     if (!project) {
       throw new NotFoundException('Project not found');
     }
 
-    // Check if user is the owner of the project
-    if (project.createdBy.toString() !== userId) {
+    // Check if user is the owner of the project - admin can update any
+    const isAdmin = userRole === 2;
+    const userIdStr = userId.toString();
+    const createdByStr = project.createdBy.toString();
+    
+    if (!isAdmin && createdByStr !== userIdStr) {
       throw new UnauthorizedException('You can only update your own projects');
     }
 
@@ -67,15 +71,19 @@ export class ProjectService {
     return project.save();
   }
 
-  async deleteProject(id: string, userId: string): Promise<void> {
+  async deleteProject(id: string, userId: string, userRole: number): Promise<void> {
     const project = await this.projectModel.findById(id);
     
     if (!project) {
       throw new NotFoundException('Project not found');
     }
 
-    // Check if user is the owner of the project
-    if (project.createdBy.toString() !== userId) {
+    // Check if user is the owner of the project - admin can delete any
+    const isAdmin = userRole === 2;
+    const userIdStr = userId.toString();
+    const createdByStr = project.createdBy.toString();
+    
+    if (!isAdmin && createdByStr !== userIdStr) {
       throw new UnauthorizedException('You can only delete your own projects');
     }
 

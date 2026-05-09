@@ -78,8 +78,9 @@ export class EducationController {
     @Param('id') id: string,
     @Body() updateEducationDto: UpdateEducationDto,
     @User('id') userId: string,
+    @User('role') userRole: number,
   ) {
-    const education = await this.educationService.updateEducation(id, updateEducationDto, userId);
+    const education = await this.educationService.updateEducation(id, updateEducationDto, userId, userRole);
     
     return {
       success: true,
@@ -94,8 +95,8 @@ export class EducationController {
   @ApiResponse({ status: 200, description: 'Education deleted successfully' })
   @ApiResponse({ status: 404, description: 'Education not found' })
   @ApiResponse({ status: 403, description: 'Forbidden - not the owner' })
-  async deleteEducation(@Param('id') id: string, @User('id') userId: string) {
-    await this.educationService.deleteEducation(id, userId);
+  async deleteEducation(@Param('id') id: string, @User('id') userId: string, @User('role') userRole: number) {
+    await this.educationService.deleteEducation(id, userId, userRole);
     
     return {
       success: true,

@@ -37,15 +37,24 @@ export class EducationService {
     return education;
   }
 
-  async updateEducation(id: string, updateEducationDto: UpdateEducationDto, userId: string): Promise<EducationDocument> {
+  async updateEducation(id: string, updateEducationDto: UpdateEducationDto, userId: string, userRole: number): Promise<EducationDocument> {
     const education = await this.educationModel.findById(id);
     
     if (!education) {
       throw new NotFoundException('Education not found');
     }
 
-    // Check if user is the owner of the education
-    if (education.createdBy.toString() !== userId) {
+    // Debug logging
+    console.log('Update Education - userId:', userId, 'userRole:', userRole);
+    console.log('Education createdBy:', education.createdBy.toString());
+    console.log('Is Admin:', userRole === 2);
+
+    // Check if user is the owner of the education - admin can update any
+    const isAdmin = userRole === 2; // Assuming 2 is admin role
+    const userIdStr = userId.toString();
+    const createdByStr = education.createdBy.toString();
+    
+    if (!isAdmin && createdByStr !== userIdStr) {
       throw new UnauthorizedException('You can only update your own education');
     }
 
@@ -55,15 +64,19 @@ export class EducationService {
     return education.save();
   }
 
-  async deleteEducation(id: string, userId: string): Promise<void> {
+  async deleteEducation(id: string, userId: string, userRole: number): Promise<void> {
     const education = await this.educationModel.findById(id);
     
     if (!education) {
       throw new NotFoundException('Education not found');
     }
 
-    // Check if user is the owner of the education
-    if (education.createdBy.toString() !== userId) {
+    // Check if user is the owner of the education - admin can delete any
+    const isAdmin = userRole === 2;
+    const userIdStr = userId.toString();
+    const createdByStr = education.createdBy.toString();
+    
+    if (!isAdmin && createdByStr !== userIdStr) {
       throw new UnauthorizedException('You can only delete your own education');
     }
 

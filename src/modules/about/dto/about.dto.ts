@@ -1,4 +1,4 @@
-import { IsString, IsOptional, IsUrl, IsEmail } from 'class-validator';
+import { IsString, IsOptional } from 'class-validator';
 
 export class CreateAboutDto {
   @IsString()
@@ -8,11 +8,11 @@ export class CreateAboutDto {
   description: string;
 
   @IsOptional()
-  @IsUrl()
+  @IsString()
   resumeUrl?: string;
 
   @IsOptional()
-  @IsEmail()
+  @IsString()
   email?: string;
 
   @IsOptional()
@@ -24,19 +24,19 @@ export class CreateAboutDto {
   location?: string;
 
   @IsOptional()
-  @IsUrl()
+  @IsString()
   website?: string;
 
   @IsOptional()
-  @IsUrl()
+  @IsString()
   linkedin?: string;
 
   @IsOptional()
-  @IsUrl()
+  @IsString()
   github?: string;
 
   @IsOptional()
-  @IsUrl()
+  @IsString()
   twitter?: string;
 }
 
@@ -50,11 +50,11 @@ export class UpdateAboutDto {
   description?: string;
 
   @IsOptional()
-  @IsUrl()
+  @IsString()
   resumeUrl?: string;
 
   @IsOptional()
-  @IsEmail()
+  @IsString()
   email?: string;
 
   @IsOptional()
@@ -66,18 +66,18 @@ export class UpdateAboutDto {
   location?: string;
 
   @IsOptional()
-  @IsUrl()
+  @IsString()
   website?: string;
 
   @IsOptional()
-  @IsUrl()
+  @IsString()
   linkedin?: string;
 
   @IsOptional()
-  @IsUrl()
+  @IsString()
   github?: string;
 
   @IsOptional()
-  @IsUrl()
+  @IsString()
   twitter?: string;
 }

@@ -117,8 +117,9 @@ export class SkillController {
     @Param('id') id: string,
     @Body() updateSkillDto: UpdateSkillDto,
     @User('id') userId: string,
+    @User('role') userRole: number,
   ) {
-    const skill = await this.skillService.updateSkill(id, updateSkillDto, userId);
+    const skill = await this.skillService.updateSkill(id, updateSkillDto, userId, userRole);
     
     return {
       success: true,
@@ -133,8 +134,8 @@ export class SkillController {
   @ApiResponse({ status: 200, description: 'Skill deleted successfully' })
   @ApiResponse({ status: 404, description: 'Skill not found' })
   @ApiResponse({ status: 403, description: 'Forbidden - not the owner' })
-  async deleteSkill(@Param('id') id: string, @User('id') userId: string) {
-    await this.skillService.deleteSkill(id, userId);
+  async deleteSkill(@Param('id') id: string, @User('id') userId: string, @User('role') userRole: number) {
+    await this.skillService.deleteSkill(id, userId, userRole);
     
     return {
       success: true,

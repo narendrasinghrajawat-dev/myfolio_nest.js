@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
 
-@Schema()
+@Schema({collection : "skills"})
 export class Skill {
   @Prop({ required: true })
   name: string;
@@ -10,7 +10,7 @@ export class Skill {
   level: string;
 
   @Prop({ required: true })
-  category: string;
+  category: string; 
 
   @Prop({ required: false })
   yearsOfExperience: number;

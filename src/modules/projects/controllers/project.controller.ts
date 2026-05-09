@@ -113,8 +113,9 @@ export class ProjectController {
     @Param('id') id: string,
     @Body() updateProjectDto: UpdateProjectDto,
     @User('id') userId: string,
+    @User('role') userRole: number,
   ) {
-    const project = await this.projectService.updateProject(id, updateProjectDto, userId);
+    const project = await this.projectService.updateProject(id, updateProjectDto, userId, userRole);
     
     return {
       success: true,
@@ -129,8 +130,8 @@ export class ProjectController {
   @ApiResponse({ status: 200, description: 'Project deleted successfully' })
   @ApiResponse({ status: 404, description: 'Project not found' })
   @ApiResponse({ status: 403, description: 'Forbidden - not the owner' })
-  async deleteProject(@Param('id') id: string, @User('id') userId: string) {
-    await this.projectService.deleteProject(id, userId);
+  async deleteProject(@Param('id') id: string, @User('id') userId: string, @User('role') userRole: number) {
+    await this.projectService.deleteProject(id, userId, userRole);
     
     return {
       success: true,
