@@ -17,7 +17,6 @@ import {
   ResetPasswordDto,
 } from '../dto/auth.dto';
 import { ApiResponse } from '../../../common/dto/response.dto';
-import { EmailService } from './email.service';
 import { ConfigService } from '@nestjs/config';
 import { randomBytes } from 'crypto';
 import { APP_CONSTANT } from '../../../common/constant/app_constant';
@@ -28,7 +27,6 @@ export class AuthService {
     @InjectModel('User') private readonly userModel: Model<UserDocument>,
     @InjectModel('RefreshToken') private readonly refreshTokenModel: Model<RefreshTokenDocument>,
     private readonly jwtService: JwtService,
-    private readonly emailService: EmailService,
     private readonly configService: ConfigService,
   ) {}
 
@@ -49,7 +47,7 @@ export class AuthService {
       lastName: registerDto.lastName,
       displayName: registerDto.displayName,
       role: APP_CONSTANT.ROLE.USER,
-      isVerified: false,
+      isVerified: true, // Auto-verified since email service is disabled
       isActive: true,
       verificationToken,
       verificationTokenExpires, 
@@ -57,12 +55,9 @@ export class AuthService {
 
     await user.save();
 
-    // Send verification email (commented out for testing)
-    // await this.emailService.sendVerificationEmail(user.email, verificationToken);
-
     const tokens = await this.generateTokens(user._id.toString(), user.email, user.role);
 
-    return ApiResponse.success('User registered successfully. Please verify your email.', {
+    return ApiResponse.success('User registered successfully.', {
       user: this.sanitizeUser(user),
       tokens,
     });
@@ -154,9 +149,9 @@ export class AuthService {
       resetPasswordExpires: resetTokenExpires,
     });
 
-    await this.emailService.sendPasswordResetEmail(email, resetToken);
+    console.log(`[PASSWORD_RESET] Reset token for ${email}: ${resetToken}`);
 
-    return ApiResponse.success('Password reset email sent');
+    return ApiResponse.success('Password reset token generated successfully.', { token: resetToken });
   }
 
   async resetPassword(resetPasswordDto: ResetPasswordDto) {
@@ -195,8 +190,6 @@ export class AuthService {
       verificationToken: undefined,
       verificationTokenExpires: undefined,
     });
-
-    await this.emailService.sendWelcomeEmail(user.email, user.firstName);
 
     return ApiResponse.success('Email verified successfully');
   }

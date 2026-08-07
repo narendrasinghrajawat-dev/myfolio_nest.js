@@ -8,7 +8,6 @@ import { AuthService } from './services/auth.service';
 import { JwtStrategy } from './strategies/jwt.strategy';
 import { UserSchema } from './schemas/user.schema';
 import { RefreshTokenSchema } from './schemas/refresh-token.schema';
-import { EmailService } from './services/email.service';
 
 @Module({
   imports: [
@@ -29,7 +28,7 @@ import { EmailService } from './services/email.service';
     }),
   ],
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy, EmailService],
-  exports: [AuthService, EmailService],
+  providers: [AuthService, JwtStrategy],
+  exports: [AuthService],
 })
 export class AuthModule {}
